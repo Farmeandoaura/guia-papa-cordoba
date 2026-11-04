@@ -46,3 +46,35 @@ document.addEventListener("DOMContentLoaded", function () {
     }).addTo(mapa);
 
 });
+// Conectar botón de Mercado Pago con servidor seguro
+const botonPagar = document.getElementById('botonPagar');
+const mensaje = document.getElementById('mensaje');
+
+if (botonPagar) {
+  botonPagar.addEventListener('click', async () => {
+    mensaje.textContent = 'Generando link seguro de Mercado Pago...';
+    botonPagar.disabled = true;
+
+    try {
+      const respuesta = await fetch('http://localhost:3000/crear-preferencia', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({})
+      });
+
+      const datos = await respuesta.json();
+
+      if (datos.init_point) {
+        mensaje.textContent = '¡Link generado! Te redirigimos a Mercado Pago...';
+        window.location.href = datos.init_point;
+      } else {
+        mensaje.textContent = 'Error: ' + (datos.error || 'no se pudo crear la preferencia');
+        botonPagar.disabled = false;
+      }
+    } catch (error) {
+      mensaje.textContent = 'Error de conexión. Asegurate que la terminal de node esté prendida con injected env (2).';
+      botonPagar.disabled = false;
+      console.error(error);
+    }
+  });
+}
