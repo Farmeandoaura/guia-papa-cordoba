@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>El Papa en Córdoba | Guía del recorrido</title>
+
+    <meta name="description" content="Guía informativa de la visita del Papa a Córdoba: recorrido, lugares de interés y mapa.">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor">
+            <h1>El Papa en Córdoba</h1>
+            <p>Una guía para acompañar su visita</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="bienvenida">
+            <h2>Bienvenidos a la guía del recorrido</h2>
+
+            <p>
+                Encontrá información sobre los lugares del recorrido,
+                los puntos de referencia y las indicaciones para llegar.
+            </p>
+
+            <p class="aviso">
+                Información orientativa. Consultá siempre las
+                comunicaciones oficiales para conocer horarios,
+                accesos y posibles modificaciones.
+            </p>
+        </section>
+
+        <section class="recorrido">
+            <h2>El recorrido en Córdoba</h2>
+
+            <p>
+                Recorrido informado: desde Colón y Santa Fe,
+                siguiendo por las avenidas Colón, General Paz,
+                Vélez Sársfield e Hipólito Yrigoyen, hasta el
+                sector del Arzobispado.
+            </p>
+
+            <div id="mapa"></div>
+
+            <p class="nota">
+                El trazado del mapa es ilustrativo y debe verificarse
+                con el itinerario oficial antes de dirigirse al lugar.
+            </p>
+        </section>
+
+        <section class="aporte">
+            <h2>Colaborá con este proyecto</h2>
+
+            <p>
+                Si querés colaborar con el mantenimiento de esta guía,
+                podés realizar un aporte voluntario.
+            </p>
+
+            <p class="importe">
+                Aporte mínimo: $2.500 ARS
+            </p>
+
+            <label for="monto">¿Cuánto querés aportar?</label>
+
+            <input
+                type="number"
+                id="monto"
+                min="2500"
+                step="500"
+                value="2500"
+            >
+
+            <button id="botonPagar">
+                Continuar con Mercado Pago
+            </button>
+
+            <p id="mensaje"></p>
+
+            <p class="nota">
+                El mapa informativo básico será público.
+                Los contenidos adicionales que se habiliten
+                después del pago se indicarán claramente.
+            </p>
+        </section>
+    <section class="sobre-mi">
+      <h2>Sobre este proyecto y sobre mí</h2>
+      <p>
+        Hola, soy Gerard. Esta guía la hice como parte de mi aprendizaje en el curso de oficios de la Provincia de Córdoba.
+        Soy una persona con diagnóstico de salud mental y hace años que estoy en proceso de recuperación, aprendiendo sobre adicciones. 
+        Gran parte de ese camino lo hice con ayuda del Hospital San Roque.
+      </p>
+      <p>
+        Hace más de 10 años que no consigo trabajo estable por mi porcentaje de discapacidad laboral y estoy esperando mi pensión por invalidez. 
+        Comparto esto no para dar lástima, sino para concientizar: se puede salir de momentos muy difíciles y en esos momentos necesitamos apoyo.
+        Por eso mi lema es NO A LOS AJUSTES EN DISCAPACIDAD.
+      </p>
+      <p>
+        Gracias por tu aporte, ojalá la visita del Papa León XIV los días 9 y 10 de noviembre de 2026 traiga bendiciones a quienes más lo necesitan. Saludos cordiales.
+      </p>
+    </section>
+    </main>
+
+    <footer>
+        <p>Guía informativa independiente - Córdoba, Argentina</p>
+        <p>Consultá las fuentes oficiales para información actualizada.</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
