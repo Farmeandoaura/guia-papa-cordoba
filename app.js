@@ -56,7 +56,7 @@ if (botonPagar) {
     botonPagar.disabled = true;
 
     try {
-      const respuesta = await fetch('http://localhost:3000/crear-preferencia', {
+  const respuesta = await fetch('https://guia-papa-cordoba.onrender.com/crear-preferencia', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({})
