@@ -20,7 +20,7 @@ if (!accessToken) {
 }
 
 // URL publica de tu pagina. Cambiala solo si cambias de dominio.
-const FRONTEND_URL = (process.env.FRONTEND_URL || 'https://farmeandoaura.github.io/farmeando-final/').replace(/\/$/, '') + '/';
+const FRONTEND_URL = (process.env.FRONTEND_URL || 'https://farmeandoaura.github.io/').replace(/\/$/, '') + '/';
 // URL publica de este servidor (Render / Railway / etc). Se usa para el webhook.
 const PUBLIC_URL = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
 
