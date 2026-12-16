@@ -267,6 +267,36 @@ app.post('/marcar-pagado', (req, res) => {
   return res.json({ ok: true, codigo: c });
 });
 
+
+// ============================================================
+// PASO 6 - RESPALDO DE CODIGOS
+// En Render gratis, el disco se borra en cada despliegue nuevo.
+// Por eso: ANTES de subir un cambio, baja el respaldo desde
+// /respaldo-codigos?clave=TU_CLAVE y guardalo.
+// DESPUES del despliegue, subilo de nuevo con /restaurar-codigos.
+// Asi ningun codigo vendido se pierde.
+// ============================================================
+app.get('/respaldo-codigos', (req, res) => {
+  const clave = String(req.query.clave || '');
+  if (!process.env.CLAVE_ADMIN || clave !== process.env.CLAVE_ADMIN) {
+    return res.status(403).json({ error: 'No autorizado' });
+  }
+  return res.json(codigos);
+});
+app.post('/restaurar-codigos', (req, res) => {
+  const clave = String(req.body.clave || '');
+  if (!process.env.CLAVE_ADMIN || clave !== process.env.CLAVE_ADMIN) {
+    return res.status(403).json({ error: 'No autorizado' });
+  }
+  const datos = req.body.codigos || {};
+  if (typeof datos !== 'object' || Array.isArray(datos)) {
+    return res.status(400).json({ error: 'Formato no valido' });
+  }
+  codigos = datos;
+  guardarCodigos();
+  return res.json({ ok: true, cantidad: Object.keys(codigos).length });
+});
+
 app.get('/', (req, res) => {
   res.send('Servidor FarmeandoAuraCBA funcionando!');
 });
